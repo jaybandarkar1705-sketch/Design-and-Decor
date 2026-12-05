@@ -1,0 +1,107 @@
+.why-choose {
+  background-color: var(--color-ivory-soft);
+  color: var(--color-charcoal);
+  padding-block: var(--section-pad-y);
+  border-top: 1px solid var(--border-light);
+}
+
+.why-choose__grid {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+}
+
+.why-choose__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.why-choose__title {
+  font-size: var(--text-h2);
+  max-width: 13ch;
+  margin-bottom: 0.75rem;
+}
+
+.why-choose__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-light);
+}
+
+.why-choose__item {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 1rem;
+  padding-block: 1.6rem;
+  border-bottom: 1px solid var(--border-light);
+  transition: padding-left 0.35s var(--ease-editorial);
+}
+
+.why-choose__item:hover {
+  padding-left: 0.4rem;
+}
+
+.why-choose__index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--color-gold-deep);
+  padding-top: 0.15rem;
+}
+
+.why-choose__item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.why-choose__item-title {
+  font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.7rem);
+  color: var(--color-charcoal);
+}
+
+.why-choose__item-desc {
+  font-size: var(--text-body);
+  color: var(--ink-dark-muted);
+  max-width: 44ch;
+}
+
+.why-choose__media {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.why-choose__image-frame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-beige);
+  border: 1px solid rgba(36, 35, 33, 0.1);
+}
+
+.why-choose__image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.why-choose__caption {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--color-taupe);
+}
+
+@media (max-width: 960px) {
+  .why-choose__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .why-choose__image-frame {
+    aspect-ratio: 16 / 10;
+  }
+}

@@ -1,0 +1,138 @@
+.endless {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1050px;
+  perspective-origin: 50% 50%;
+  user-select: none;
+}
+
+.endless__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.endless__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.endless__item--landscape {
+  width: clamp(190px, 21vw, 340px);
+  aspect-ratio: 4 / 3;
+}
+
+.endless__item--portrait {
+  width: clamp(160px, 16.5vw, 250px);
+  aspect-ratio: 3 / 4;
+}
+
+.endless__item--editorial {
+  width: clamp(180px, 19vw, 300px);
+  aspect-ratio: 16 / 11;
+}
+
+.endless__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid rgba(36, 35, 33, 0.18);
+  background-color: var(--color-ivory);
+  box-shadow: 0 22px 48px rgba(36, 35, 33, 0.22);
+}
+
+.endless__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.endless__frame-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(23, 22, 20, 0) 0%,
+    rgba(23, 22, 20, 0.06) 100%
+  );
+  pointer-events: none;
+}
+
+/* Reduced-motion static luxury corridor fallback */
+.endless--reduced {
+  perspective: none;
+}
+
+.endless__static-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.endless__static-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(180px, 24vw, 340px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(182, 154, 112, 0.24);
+  background-color: var(--color-charcoal);
+}
+
+.endless__static-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .endless {
+    perspective: 860px;
+  }
+
+  .endless__item--landscape {
+    width: clamp(175px, 28vw, 310px);
+  }
+
+  .endless__item--portrait {
+    width: clamp(145px, 22vw, 240px);
+  }
+
+  .endless__item--editorial {
+    width: clamp(165px, 25vw, 275px);
+  }
+}
+
+@media (max-width: 640px) {
+  .endless {
+    perspective: 680px;
+  }
+
+  .endless__item--landscape {
+    width: 158px;
+  }
+
+  .endless__item--portrait {
+    width: 128px;
+  }
+
+  .endless__item--editorial {
+    width: 146px;
+  }
+
+  .endless__static-card {
+    width: 145px;
+  }
+}

@@ -1,0 +1,125 @@
+.about {
+  background-color: var(--color-ivory-soft);
+  color: var(--color-charcoal);
+  padding-block: var(--section-pad-y);
+  border-top: 1px solid var(--border-light);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+}
+
+.about__media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.about__image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-beige);
+  border: 1px solid rgba(36, 35, 33, 0.1);
+}
+
+.about__image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.about__caption-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--color-taupe);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.about__content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 1rem;
+}
+
+.about__title {
+  font-size: var(--text-h2);
+  color: var(--color-charcoal);
+  max-width: 13ch;
+}
+
+.about__lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 1.15rem + 0.7vw, 1.72rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-charcoal);
+}
+
+.about__body {
+  font-size: var(--text-body);
+  color: var(--ink-dark-muted);
+  max-width: 48ch;
+}
+
+.about__pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.about__pillar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.about__pillar-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--color-gold-deep);
+}
+
+.about__pillar-value {
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about__image-frame {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+@media (max-width: 540px) {
+  .about__pillar {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .about__pillar-value {
+    text-align: left;
+  }
+}
